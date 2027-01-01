@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Book of Us · 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk-bg: radial-gradient(circle at 50% 35%, #3a212e 0%, #1d0f1c 60%, #0e060e 100%);
+      --cover-bg: linear-gradient(145deg, #6b1431 0%, #4b0d23 55%, #340818 100%);
+      --gold: #e6c26e;
+      --parchment-light: #f4dfb9;
+      --parchment-mid: #dfb882;
+      --parchment-burn: #7a4b25;
+      --ink-dark: #2a190d;
+      --ink-red: #b51f29;
+      --hogwarts-green: #164e34;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: var(--desk-bg);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    button, [role="button"] {
+      touch-action: manipulation;
+    }
+
+    /* Magical floating sparkles */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe699, #ff7eb3);
+      box-shadow: 0 0 10px #ffd266, 0 0 18px #ff7eb3;
+      opacity: 0;
+      animation: floatMagic linear infinite;
+    }
+
+    @keyframes floatMagic {
+      0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.85; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Top HUD */
+    .top-hud {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .hud-pill {
+      background: rgba(255, 245, 225, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(230, 194, 110, 0.42);
+      color: #ffe8b8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hud-btn {
+      background: linear-gradient(135deg, #e6c26e, #c99a3b);
+      color: #2b130a;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(230, 194, 110, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .hud-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Full-Screen Stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      perspective: 2400px;
+      min-height: 0;
+    }
+
+    /* ================= CLOSED HARDCOVER BOOK ================= */
+    .closed-book-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .closed-book {
+      width: min(440px, calc(100vw - 44px));
+      min-height: min(560px, 74dvh);
+      height: auto;
+      background: var(--cover-bg);
+      border-radius: 8px 22px 22px 8px;
+      position: relative;
+      box-shadow:
+        -14px 20px 48px rgba(0, 0, 0, 0.7),
+        inset 16px 0 26px rgba(0, 0, 0, 0.45),
+        12px 12px 0 #e9dcc2,
+        15px 15px 0 #cbb894,
+        20px 20px 32px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 28px 36px 44px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 2px solid rgba(230, 194, 110, 0.38);
+    }
+
+    .closed-book:hover {
+      transform: translateY(-6px) rotateY(-5deg);
+    }
+
+    .book-spine-ridges {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(255,255,255,0.08) 55%, rgba(0,0,0,0.35));
+      border-radius: 8px 0 0 8px;
+    }
+
+    .book-spine-ridges::before,
+    .book-spine-ridges::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      height: 4px;
+      background: rgba(230, 194, 110, 0.45);
+      box-shadow: 0 75px 0 rgba(230, 194, 110, 0.45), 0 150px 0 rgba(230, 194, 110, 0.45);
+    }
+    .book-spine-ridges::before { top: 85px; }
+    .book-spine-ridges::after { bottom: 170px; }
+
+    .cover-gold-frame {
+      position: absolute;
+      inset: 18px 18px 18px 36px;
+      border: 2px solid rgba(230, 194, 110, 0.65);
+      border-radius: 6px 14px 14px 6px;
+      pointer-events: none;
+    }
+
+    .cover-gold-frame::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(230, 194, 110, 0.35);
+      border-radius: 4px 10px 10px 4px;
+    }
+
+    .cover-crest {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 2px 10px rgba(230, 194, 110, 0.55));
+    }
+
+    .cover-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-main-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.25;
+      color: #fff2d6;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6), 0 0 22px rgba(230, 194, 110, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .cover-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: #f7d6e0;
+      margin-bottom: 28px;
+    }
+
+    .cover-cta {
+      background: linear-gradient(135deg, #f3d689, #c89635);
+      color: #2d1208;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      animation: gentlePulse 2.4s infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* ================= FULL-SCREEN OPEN TWO-PAGE BOOK ================= */
+    .open-book-wrap {
+      width: 100%;
+      height: 100%;
+      background: #460c20;
+      padding: 12px 14px 14px;
+      border-radius: 14px;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.78),
+        inset 0 0 0 2px rgba(230, 194, 110, 0.38);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-spread {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f6ead2;
+      border-radius: 8px;
+      position: relative;
+      box-shadow:
+        -6px 6px 0 #dfd0b0,
+        6px 6px 0 #dfd0b0,
+        0 12px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      min-height: 480px;
+    }
+
+    .book-spread.flip-next { animation: flipSpreadNext 0.45s ease; }
+    .book-spread.flip-prev { animation: flipSpreadPrev 0.45s ease; }
+
+    @keyframes flipSpreadNext {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      45% { transform: rotateY(-6deg) scale(0.99); opacity: 0.55; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+    @keyframes flipSpreadPrev {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      45% { transform: rotateY(6deg) scale(0.99); opacity: 0.55; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+
+    /* Center Spine Gutter */
+    .book-spread::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 52px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(60, 35, 15, 0.14) 35%,
+        rgba(35, 18, 8, 0.36) 50%,
+        rgba(60, 35, 15, 0.14) 65%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .book-page {
+      padding: 36px 42px 26px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4), transparent 60%),
+        radial-gradient(circle at 80% 85%, rgba(210, 175, 120, 0.22), transparent 55%);
+    }
+
+    .left-page {
+      border-right: 1px solid rgba(110, 75, 40, 0.15);
+      padding-right: 48px;
+    }
+
+    .right-page {
+      padding-left: 48px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ribbon-bookmark {
+      position: absolute;
+      top: 0;
+      left: 34px;
+      width: 38px;
+      height: 82px;
+      background: var(--chapter-color, linear-gradient(180deg, #e84a7f, #9e1b24));
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 14px;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .chapter-header {
+      margin-top: 64px;
+    }
+
+    .chapter-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #8c2f4b;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .chapter-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      line-height: 1.28;
+      color: #2b1810;
+      margin-bottom: 18px;
+    }
+
+    .chapter-divider {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, #b38728, transparent);
+      margin-bottom: 20px;
+    }
+
+    .chapter-preview {
+      font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+      line-height: 1.72;
+      font-style: italic;
+      color: #4a3222;
+      max-width: 520px;
+    }
+
+    .page-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      color: #7c5f44;
+      border-top: 1px solid rgba(124, 95, 68, 0.2);
+      padding-top: 10px;
+      margin-top: 16px;
+    }
+
+    /* ================= SEALED ENVELOPE ON RIGHT PAGE ================= */
+    .envelope-zone {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .envelope-hint {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7a283b;
+      text-align: center;
+    }
+
+    .hp-envelope {
+      width: min(360px, 92%);
+      aspect-ratio: 1.45 / 1;
+      background: linear-gradient(155deg, #f3dfb6 0%, #dfc08d 100%);
+      border: 2px solid #b58d54;
+      border-radius: 6px;
+      position: relative;
+      cursor: pointer;
+      box-shadow:
+        0 16px 34px rgba(45, 25, 10, 0.26),
+        inset 0 0 28px rgba(140, 92, 42, 0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 22px;
+    }
+
+    .hp-envelope:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 22px 42px rgba(45, 25, 10, 0.34);
+    }
+
+    .hp-envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      background: linear-gradient(180deg, rgba(190, 145, 85, 0.32), rgba(249, 239, 216, 0.08));
+      clip-path: polygon(0 0, 100% 0, 50% 95%);
+      border-bottom: 1px solid rgba(140, 95, 45, 0.38);
+      pointer-events: none;
+    }
+
+    .hp-stamp {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 52px;
+      border: 2px dashed #9e7340;
+      background: rgba(255, 248, 230, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transform: rotate(4deg);
+      z-index: 2;
+    }
+
+    .hp-address {
+      position: relative;
+      z-index: 2;
+      font-family: 'Dancing Script', cursive;
+      color: var(--hogwarts-green);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      text-align: left;
+      margin-top: auto;
+    }
+
+    .hp-address small {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      opacity: 0.88;
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #d93843, #9e1b24 62%, #630c12 100%);
+      border: 2px solid rgba(255, 190, 190, 0.28);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.38),
+        inset 0 2px 5px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd9b3;
+      font-size: 1.3rem;
+      transition: transform 0.25s;
+    }
+
+    .hp-envelope:hover .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.12) rotate(-6deg);
+    }
+
+    .read-status {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(22, 78, 52, 0.12);
+      color: var(--hogwarts-green);
+      font-weight: 700;
+    }
+
+    /* ================= BURNED-EDGE VINTAGE PARCHMENT LETTER (MATCHING USER IMAGE) ================= */
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 6, 10, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 30;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .letter-overlay.open {
+      display: flex;
+      animation: fadeOverlay 0.25s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Stacked vintage parchment look with burned/charred irregular edges */
+    .vintage-parchment {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88dvh;
+      margin: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(252, 232, 194, 0.55), transparent 55%),
+        radial-gradient(circle at 75% 80%, rgba(190, 130, 72, 0.38), transparent 60%),
+        linear-gradient(150deg, #e8c391 0%, #d8aa72 52%, #c9945a 100%);
+      border-radius: 4px;
+      padding: 44px 44px 40px;
+      position: relative;
+      /* Realistic burned/charred edge effect */
+      box-shadow:
+        inset 0 0 22px 8px rgba(72, 36, 12, 0.72),
+        inset 0 0 60px 18px rgba(128, 72, 28, 0.42),
+        0 25px 65px rgba(0, 0, 0, 0.82),
+        -10px 10px 0 -2px #b6834e,
+        -10px 10px 18px rgba(0, 0, 0, 0.6);
+      border: 2px solid #5c3114;
+      animation: unfoldLetter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes unfoldLetter {
+      0% { transform: scaleY(0.2) scaleX(0.85) rotate(-1deg); opacity: 0; }
+      100% { transform: scaleY(1) scaleX(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* Corner Stickers matching the reference photo */
+    .sticker-bow {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      font-size: 1.7rem;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.28));
+      pointer-events: none;
+    }
+
+    .sticker-leaf {
+      position: absolute;
+      bottom: 64px;
+      left: 20px;
+      font-size: 1.6rem;
+      transform: rotate(-14deg);
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.28));
+      pointer-events: none;
+    }
+
+    .sticker-flowers {
+      position: absolute;
+      bottom: 60px;
+      right: 20px;
+      font-size: 2.1rem;
+      transform: rotate(8deg);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+      pointer-events: none;
+    }
+
+    .letter-meta-top {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: #5c2e12;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .handwritten-salutation {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 12px;
+    }
+
+    .handwritten-body {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.32rem, 2.5vw, 1.52rem);
+      line-height: 1.55;
+      color: #24140a;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+
+    .handwritten-body p {
+      margin-bottom: 14px;
+    }
+
+    /* Red ink quoted line just like the photo */
+    .red-ink-quote {
+      color: var(--ink-red);
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+      font-weight: 700;
+      text-align: center;
+      margin: 16px 0;
+      padding: 6px 10px;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .handwritten-signoff {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #5c1916;
+      text-align: right;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Surprise Credentials Card inside Final Letter */
+    .surprise-box {
+      background: rgba(255, 248, 232, 0.72);
+      border: 2px dashed #8a4b1e;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-family: 'Cormorant Garamond', serif;
+      color: #2a190d;
+      box-shadow: 0 6px 16px rgba(60, 30, 10, 0.14);
+    }
+
+    .surprise-box h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: #8f1d27;
+      margin-bottom: 10px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .cred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .cred-row code {
+      font-family: monospace;
+      font-size: 0.95rem;
+      color: #164e34;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: #7a4b25;
+      color: #fff6e5;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #5c3114;
+    }
+
+    .parchment-actions {
+      position: relative;
+      z-index: 3;
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fold-btn {
+      background: linear-gradient(135deg, #5c3114, #3b1c09);
+      color: #f8ecd0;
+      border: 1px solid #d4a66a;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .fold-btn:hover { transform: scale(1.04); }
+
+    .celebrate-btn {
+      background: linear-gradient(135deg, #c92a54, #e68a2e);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(201, 42, 84, 0.35);
+    }
+
+    /* Bottom Navigation */
+    .book-nav {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: rgba(255, 245, 225, 0.14);
+      border: 1px solid rgba(230, 194, 110, 0.45);
+      color: #ffe8b8;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: #2b130a;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .chapter-dots {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 50;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(85vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media (min-width: 781px) {
+      html, body {
+        height: 100dvh;
+      }
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: max(10px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom));
+      }
+      .top-hud {
+        justify-content: center;
+      }
+      .hud-pill {
+        font-size: 0.7rem;
+        padding: 6px 12px;
+      }
+      .stage {
+        flex: 1 0 auto;
+        align-items: flex-start;
+      }
+      .closed-book-wrap {
+        min-height: 70dvh;
+      }
+      .closed-book {
+        padding: 28px 20px 28px 36px;
+        min-height: min(500px, 70dvh);
+      }
+      .book-spine-ridges::after {
+        bottom: 90px;
+      }
+      .open-book-wrap {
+        height: auto;
+        padding: 8px 8px 10px;
+      }
+      .book-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .book-spread::after { display: none; }
+      .left-page {
+        border-right: none;
+        border-bottom: 2px dashed rgba(124, 95, 68, 0.3);
+        padding: 22px 18px 18px;
+      }
+      .right-page {
+        padding: 22px 16px 20px;
+      }
+      .ribbon-bookmark {
+        left: 18px;
+        width: 32px;
+        height: 60px;
+        padding-top: 10px;
+        font-size: 1rem;
+      }
+      .chapter-header {
+        margin-top: 46px;
+      }
+      .hp-envelope {
+        width: 100%;
+        max-width: 340px;
+        min-height: 195px;
+        padding: 16px 18px;
+      }
+      .hp-stamp {
+        width: 36px;
+        height: 42px;
+        font-size: 1.05rem;
+        top: 10px;
+        right: 10px;
+      }
+      .wax-seal-btn {
+        width: 52px;
+        height: 52px;
+        top: 42%;
+        font-size: 1.1rem;
+      }
+      .hp-address {
+        font-size: 1.15rem;
+      }
+      .book-nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-bottom: 4px;
+      }
+      .chapter-dots {
+        order: -1;
+        width: 100%;
+        margin-bottom: 2px;
+      }
+      .nav-btn {
+        flex: 1;
+        max-width: 48%;
+        text-align: center;
+        padding: 10px 12px;
+        font-size: 0.74rem;
+      }
+      .vintage-parchment {
+        padding: 28px 18px 24px;
+        max-height: 88dvh;
+      }
+      .sticker-bow {
+        top: 10px;
+        left: 12px;
+        font-size: 1.35rem;
+      }
+      .sticker-leaf {
+        bottom: 12px;
+        left: 12px;
+        font-size: 1.3rem;
+        opacity: 0.85;
+      }
+      .sticker-flowers {
+        bottom: 12px;
+        right: 12px;
+        font-size: 1.55rem;
+        opacity: 0.85;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="top-hud">
+    <div class="hud-pill" id="daysCounter">💖 Together Since Sep 10, 2026</div>
+    <button class="hud-btn" id="toggleCoverBtn" style="display:none;">📕 Close Book</button>
+  </div>
+
+  <main class="stage" id="stage"></main>
+
+  <nav class="book-nav" id="bookNav" style="display:none;">
+    <button class="nav-btn" id="prevPageBtn">← Previous Page</button>
+    <div class="chapter-dots" id="chapterDots"></div>
+    <button class="nav-btn" id="nextPageBtn">Next Page →</button>
+  </nav>
+
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="vintage-parchment" id="parchmentContent"></div>
+  </div>
+
+  <script>
+    const chapters = [
+      {
+        num: 'Chapter I',
+        emoji: '🎆',
+        ribbon: 'linear-gradient(180deg, #ff4b7d, #b81d4e)',
+        title: 'Entering 2027 Together',
+        preview: 'Our very first New Year together since September 10, 2026—and why I never want you feeling low today.',
+        envelopeTo: 'To My Dearest Girl,',
+        envelopeSub: 'Page I · Happy New Year 2027',
+        salutation: 'My dearest love,',
+        paragraphs: [
+          'Happy New Year, my baby! 2027 is finally here, and the best part of this new year is entering it with you. Since September 10, 2026, we have had zero breakups—and we never will.',
+          'About last night and this morning… I asked you to stay up till 12 because I wanted our first second of 2027 together. When you fell asleep, I felt heartbroken and got angry this morning. Seeing you feel low because of it broke my heart even more.',
+          'Please don’t feel low today. I want you happy, smiling, and knowing how deeply I love you.'
+        ],
+        redQuote: '“No more feeling low today—I love you so much, and 2027 is ours.”'
+      },
+      {
+        num: 'Chapter II',
+        emoji: '⏳',
+        ribbon: 'linear-gradient(180deg, #ff8c42, #c95b12)',
+        title: 'Waiting For You All Day',
+        preview: 'I love waiting when it is for you—I just need a small update so I know you are coming.',
+        envelopeTo: 'To My Favorite Person,',
+        envelopeSub: 'Page II · Waiting With Love',
+        salutation: 'Hey my favorite person,',
+        paragraphs: [
+          'I want you to realize that I wait for you all day. Every free moment I have, my heart is just waiting to talk to you.',
+          'I genuinely love waiting when it is for you—I just don’t like waiting when I don’t even know if you are coming or not.',
+          'It would feel so good if you just update me regularly whenever you are busy. One quick text saying you’re busy makes waiting peaceful.'
+        ],
+        redQuote: '“I love waiting for you—just let me know you’re coming back to me.”'
+      },
+      {
+        num: 'Chapter III',
+        emoji: '🤝',
+        ribbon: 'linear-gradient(180deg, #2d9cdb, #1b5e96)',
+        title: 'Talk First, Never Go Silent',
+        preview: 'No matter the fight, I want us to sort it out together instead of going quiet.',
+        envelopeTo: 'To My Sweet Girl,',
+        envelopeSub: 'Page III · Sorting Every Fight',
+        salutation: 'My sweet girl,',
+        paragraphs: [
+          'Sometimes when you get angry, you go silent—and I really hate that silence. Any fight, big or small, I want us to sort it out together.',
+          'You can always take your time and space if you need it—I will always respect that. Just talk to me about the fight first, and then take your space, because talking first is what is good for both of us.'
+        ],
+        redQuote: '“Talk to me first, then take your space. Never let silence come between us.”'
+      },
+      {
+        num: 'Chapter IV',
+        emoji: '🧠',
+        ribbon: 'linear-gradient(180deg, #8b5cf6, #5b21b6)',
+        title: 'Trust My Overthinking Heart',
+        preview: 'Before I say anything to you, I have already thought it through a hundred times.',
+        envelopeTo: 'To The One Who Holds My Heart,',
+        envelopeSub: 'Page IV · Trusting My Words',
+        salutation: 'My love,',
+        paragraphs: [
+          'I am an overthinker. Before I say anything to you, I have already thought about it beforehand from every single angle.',
+          'So please trust my words and understand why I am saying them. I never speak to hurt you—I speak because I care so deeply about us. Trust me on everything.'
+        ],
+        redQuote: '“Every word I say comes from a heart that overthinks only because it loves you.”'
+      },
+      {
+        num: 'Chapter V',
+        emoji: '💭',
+        ribbon: 'linear-gradient(180deg, #10b981, #047857)',
+        title: 'Knowing Clearly What You Want',
+        preview: 'Help me understand what you truly want so we stop getting caught in confusion.',
+        envelopeTo: 'To My Sweetheart,',
+        envelopeSub: 'Page V · Clarity Between Us',
+        salutation: 'Dear sweetheart,',
+        paragraphs: [
+          'Sometimes you say something and the next moment you say the exact opposite, which causes fights between us. If I don’t wait and message, you say I hate you; if I do message and wait, you say my mood shouldn’t depend on you.',
+          'Even with the video I asked for nearly 2 months ago—if I ask, you get annoyed; if I don’t ask, you ask if I’ve given up on you. At those points I truly don’t know what to do. I need you to have a clear thought of what you want so I can love you right.'
+        ],
+        redQuote: '“Tell me clearly what you want—I just want to love you without guessing.”'
+      },
+      {
+        num: 'Chapter VI',
+        emoji: '🛡️',
+        ribbon: 'linear-gradient(180deg, #e11d48, #881337)',
+        title: 'I Will Never Leave Or Hate You',
+        preview: 'I am not your past. In this lifetime, I could never hate you or stop loving you.',
+        envelopeTo: 'To My Whole World,',
+        envelopeSub: 'Page VI · My Forever Vow',
+        salutation: 'My whole world,',
+        paragraphs: [
+          'I know you are still afraid that I might hate you or stop loving you because your ex left you. But I am not that guy—he didn’t love you truly. I love my girl so truly that I will never leave you.',
+          'Not in this lifetime could I ever hate you. Honestly, my love for you is even slightly larger than the love I have for my mom. Please trust that I am yours forever.'
+        ],
+        redQuote: '“Not in this lifetime could I hate you. I am never leaving you.”'
+      },
+      {
+        num: 'Chapter VII',
+        emoji: '🌸',
+        ribbon: 'linear-gradient(180deg, #ec4899, #9d174d)',
+        title: 'You Are Never A Burden To Me',
+        preview: 'Doing things for your happiness is never a burden—I would do anything for you.',
+        envelopeTo: 'To My Precious Girl,',
+        envelopeSub: 'Page VII · Never A Burden',
+        salutation: 'My precious girl,',
+        paragraphs: [
+          'I also want to tell you something you need to hear clearly: you think you are a burden for me, but you are NEVER a burden for me.',
+          'I love you so much that I am willing to do anything just to make you happy. Honestly, if I asked you to do something for me, wouldn’t you do it for me? You would! So why would it ever be a burden for me to do things for you?',
+          'Caring for you and doing things for you is never a burden—it makes me happy.'
+        ],
+        redQuote: '“You are never a burden to me. Making you happy is my favorite thing.”'
+      },
+      {
+        num: 'Chapter VIII',
+        emoji: '🌈',
+        ribbon: 'linear-gradient(180deg, #f59e0b, #b45309)',
+        title: 'Your Problems Are Our Battles',
+        preview: 'Never carry a problem alone—it is always our battle, and I am always with you.',
+        envelopeTo: 'To My Partner For Life,',
+        envelopeSub: 'Page VIII · Always By Your Side',
+        salutation: 'My partner in everything,',
+        paragraphs: [
+          'If you ever have a problem, you have to tell me—because it is always our battle, never only yours. I want to help you, stand beside you, and face everything with you.',
+          'I am there for you always, and I will always be with you through every year to come.'
+        ],
+        redQuote: '“It is never just your battle—it is always our battle, together.”'
+      },
+      {
+        num: 'Chapter IX',
+        emoji: '🎁',
+        ribbon: 'linear-gradient(180deg, #d97706, #7c2d12)',
+        title: 'Surprise! 🎁',
+        preview: 'One final sealed surprise waiting for you—our chats & handpicked memories from over 8,000 photos.',
+        envelopeTo: 'To My Forever Girl,',
+        envelopeSub: 'Final Page · A Special Surprise 🎁',
+        salutation: 'Surprise, my love! 🎁',
+        paragraphs: [
+          'I made a little treasure chest just for you! Inside this account, I saved our chats in Google Drive and went through over 8,000 photos in my gallery to handpick our special photos for you in Google Photos.',
+          'Log in whenever you want to smile and look through our memories together. Happy New Year 2027, my love!'
+        ],
+        redQuote: '“Over 8,000 photos, handpicked just for you—Happy 2027, my forever girl ♥”',
+        isSurprise: true
+      }
+    ];
+
+    let isBookOpen = false;
+    let currentChapter = 0;
+    const readChapters = new Set();
+
+    const stage = document.getElementById('stage');
+    const bookNav = document.getElementById('bookNav');
+    const toggleCoverBtn = document.getElementById('toggleCoverBtn');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const chapterDots = document.getElementById('chapterDots');
+    const letterOverlay = document.getElementById('letterOverlay');
+    const parchmentContent = document.getElementById('parchmentContent');
+
+    function updateDaysCounter() {
+      const start = new Date(2026, 8, 10);
+      const now = new Date();
+      const days = Math.floor(Math.max(0, now - start) / (1000 * 60 * 60 * 24)) + 1;
+      document.getElementById('daysCounter').textContent = `💖 Day ${days} Together · Since Sep 10, 2026`;
+    }
+
+    function createSparkles() {
+      const container = document.getElementById('sparkles');
+      for (let i = 0; i < 28; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.animationDuration = (7 + Math.random() * 9) + 's';
+        s.style.animationDelay = (-Math.random() * 10) + 's';
+        container.appendChild(s);
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff4b7d', '#e6c26e', '#164e34', '#8b5cf6', '#38bdf8', '#ff8c42'];
+      for (let i = 0; i < 55; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = (10 + Math.random() * 80) + 'vw';
+        piece.style.top = (10 + Math.random() * 25) + 'vh';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3000);
+      }
+    }
+
+    function renderBook(flipDir = null) {
+      if (!isBookOpen) {
+        bookNav.style.display = 'none';
+        toggleCoverBtn.style.display = 'none';
+        stage.innerHTML = `
+          <div class="closed-book-wrap">
+            <div class="closed-book" id="closedBook">
+              <div class="book-spine-ridges"></div>
+              <div class="cover-gold-frame"></div>
+              <div class="cover-crest">✨📖✨</div>
+              <div class="cover-label">Our First New Year · 2027</div>
+              <h1 class="cover-main-title">The Book of Us</h1>
+              <p class="cover-sub">Nine Sealed Letters For My Girl</p>
+              <button class="cover-cta" id="openBookBtn">Open The Book →</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('closedBook').addEventListener('click', () => {
+          isBookOpen = true;
+          renderBook('next');
+        });
+        return;
+      }
+
+      bookNav.style.display = 'flex';
+      toggleCoverBtn.style.display = 'inline-block';
+
+      const ch = chapters[currentChapter];
+      const isRead = readChapters.has(currentChapter);
+
+      stage.innerHTML = `
+        <div class="open-book-wrap">
+          <div class="book-spread ${flipDir ? 'flip-' + flipDir : ''}">
+            <section class="book-page left-page" style="--chapter-color: ${ch.ribbon}">
+              <div class="ribbon-bookmark">${ch.emoji}</div>
+              <div class="chapter-header">
+                <div class="chapter-num">${ch.num} of IX</div>
+                <h2 class="chapter-title">${ch.title}</h2>
+                <div class="chapter-divider"></div>
+                <p class="chapter-preview">“${ch.preview}”</p>
+              </div>
+              <div class="page-footer">
+                <span>Sep 10, 2026 – Forever</span>
+                <span>Page ${currentChapter * 2 + 1}</span>
+              </div>
+            </section>
+
+            <section class="book-page right-page">
+              <div class="envelope-zone">
+                <div class="envelope-hint">Tap the wax seal to open this letter</div>
+                <div class="hp-envelope" id="openEnvelopeBtn" role="button" tabindex="0" aria-label="Open sealed letter">
+                  <div class="hp-stamp">🦉</div>
+                  <div class="wax-seal-btn">♥</div>
+                  <div class="hp-address">
+                    ${ch.envelopeTo}<br/>
+                    <small>${ch.envelopeSub}</small>
+                  </div>
+                </div>
+                <div class="read-status">
+                  ${isRead ? '✓ Letter Opened' : '✉️ Sealed · Unopened'}
+                </div>
+              </div>
+              <div class="page-footer">
+                <span>Owl Post · 2027</span>
+                <span>Page ${currentChapter * 2 + 2}</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('openEnvelopeBtn').addEventListener('click', () => openLetter(currentChapter));
+      document.getElementById('openEnvelopeBtn').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLetter(currentChapter);
+        }
+      });
+
+      prevPageBtn.disabled = currentChapter === 0;
+      nextPageBtn.disabled = currentChapter === chapters.length - 1;
+
+      chapterDots.innerHTML = chapters.map((_, idx) =>
+        `<button class="dot ${idx === currentChapter ? 'active' : ''}" data-idx="${idx}" aria-label="Chapter ${idx + 1}"></button>`
+      ).join('');
+
+      chapterDots.querySelectorAll('.dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const target = Number(dot.dataset.idx);
+          if (target !== currentChapter) {
+            const dir = target > currentChapter ? 'next' : 'prev';
+            currentChapter = target;
+            renderBook(dir);
+          }
+        });
+      });
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+      return Promise.resolve();
+    }
+
+    function closeLetterOverlay() {
+      letterOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      renderBook();
+    }
+
+    function openLetter(index) {
+      const ch = chapters[index];
+      readChapters.add(index);
+
+      const paragraphsHtml = ch.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      const surpriseHtml = ch.isSurprise
+        ? `
+          <div class="surprise-box">
+            <h4>🎁 Your Surprise Account (Google Drive Chats & Google Photos)</h4>
+            <div class="cred-row">
+              <span>📧 Email: <code id="emailVal">itsforwork2108@gmail.com</code></span>
+              <button class="copy-btn" data-copy="itsforwork2108@gmail.com">Copy</button>
+            </div>
+            <div class="cred-row">
+              <span>🔑 Password: <code id="passVal">sailesh@2108</code></span>
+              <button class="copy-btn" data-copy="sailesh@2108">Copy</button>
+            </div>
+          </div>
+        `
+        : '';
+
+      const celebrateHtml = ch.isSurprise
+        ? `<button class="celebrate-btn" id="celebrateBtn">🎉 Tap For A 2027 Hug & Confetti 💖</button>`
+        : '';
+
+      parchmentContent.innerHTML = `
+        <span class="sticker-bow">🎀</span>
+        <span class="sticker-leaf">🍁</span>
+        <span class="sticker-flowers">🌻</span>
+
+        <div class="letter-meta-top">${ch.num} · ${ch.title}</div>
+        <div class="handwritten-salutation">${ch.salutation}</div>
+        <div class="handwritten-body">
+          ${paragraphsHtml}
+          <div class="red-ink-quote">${ch.redQuote}</div>
+        </div>
+        ${surpriseHtml}
+        <div class="handwritten-signoff">Yours forever, always ♥</div>
+        <div class="parchment-actions">
+          ${celebrateHtml}
+          <button class="fold-btn" id="foldLetterBtn">Fold Letter Back Into Book</button>
+        </div>
+      `;
+
+      letterOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      parchmentContent.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(btn.dataset.copy).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+          });
+        });
+      });
+
+      document.getElementById('foldLetterBtn').addEventListener('click', closeLetterOverlay);
+
+      if (ch.isSurprise) {
+        launchConfetti();
+        document.getElementById('celebrateBtn').addEventListener('click', () => {
+          launchConfetti();
+          document.getElementById('celebrateBtn').textContent = '💖 Happy 2027, My Forever Girl! 💖';
+        });
+      }
+    }
+
+    toggleCoverBtn.addEventListener('click', () => {
+      isBookOpen = false;
+      renderBook();
+    });
+
+    prevPageBtn.addEventListener('click', () => {
+      if (currentChapter > 0) {
+        currentChapter--;
+        renderBook('prev');
+      }
+    });
+
+    nextPageBtn.addEventListener('click', () => {
+      if (currentChapter < chapters.length - 1) {
+        currentChapter++;
+        renderBook('next');
+      }
+    });
+
+    letterOverlay.addEventListener('click', (e) => {
+      if (e.target === letterOverlay) {
+        closeLetterOverlay();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (letterOverlay.classList.contains('open')) {
+        if (e.key === 'Escape') {
+          closeLetterOverlay();
+        }
+        return;
+      }
+      if (!isBookOpen) return;
+      if (e.key === 'ArrowRight' && currentChapter < chapters.length - 1) {
+        currentChapter++;
+        renderBook('next');
+      } else if (e.key === 'ArrowLeft' && currentChapter > 0) {
+        currentChapter--;
+        renderBook('prev');
+      }
+    });
+
+    updateDaysCounter();
+    createSparkles();
+    renderBook();
+  </script>
+</body>
+</html>
